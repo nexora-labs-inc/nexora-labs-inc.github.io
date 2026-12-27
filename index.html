@@ -244,12 +244,9 @@ section{padding:clamp(72px,10vw,130px) 0;position:relative}
 .panel{display:none}
 .panel.active{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,4.5vw,64px);align-items:start}
 @media(max-width:960px){.panel.active{grid-template-columns:1fr}}
-/* Gold panel: intro on top, chart full-width and wide below it */
-.panel[data-panel="gold"].active{grid-template-columns:1fr}
-.panel[data-panel="gold"] .feat{grid-template-columns:1fr 1fr;column-gap:44px}
-.panel[data-panel="gold"] .feat li:nth-last-child(2){border-bottom:1px solid var(--line)}
-@media(max-width:720px){.panel[data-panel="gold"] .feat{grid-template-columns:1fr}
-  .panel[data-panel="gold"] .feat li:nth-last-child(2){border-bottom:0}}
+/* Gold panel: intro + features left, signal desk right. The one
+   live chart lives in the hero; the desk links back up to it. */
+#heroStage{scroll-margin-top:88px}
 .panel h3{font-size:clamp(30px,3.6vw,44px);font-weight:700}
 .panel .tag{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
 .panel[data-panel="gold"] .tag{color:var(--gold)}
@@ -275,12 +272,17 @@ section{padding:clamp(72px,10vw,130px) 0;position:relative}
 .dash-head .sub{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 .pill{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
   border:1px solid var(--line2);border-radius:999px;padding:6px 12px;color:var(--muted)}
-/* live gold chart: fixed height, zero layout shift, full-bleed flush
-   with the card's top, left and right walls; signal panel below it */
-.tv-wrap{position:relative;width:100%;height:560px;border-radius:0;overflow:hidden;
-  background:#131722}
-@media(max-width:960px){.tv-wrap{height:500px}}
-@media(max-width:640px){.tv-wrap{height:430px}}
+/* signal desk head (the chart itself is the hero's, linked below) */
+.desk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.desk-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:#e9b44c;margin:0 0 9px}
+.desk-head h4{font-family:var(--display);font-weight:700;font-size:clamp(26px,2.6vw,34px);
+  line-height:1.02;letter-spacing:-.02em;color:#ffffff;margin:0;max-width:12ch}
+.desk-pill{flex:none;margin-top:4px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:#e9b44c;border:1px solid rgba(233,180,76,.45);
+  border-radius:999px;padding:6px 12px;white-space:nowrap}
+.desk-chart-link{width:100%;margin-top:20px;background:#e9b44c;color:#171106}
+@media(max-width:640px){.desk-pill{display:none}}
 .signal-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .signal-btn{border:1px solid var(--line2);background:#ffffff;color:var(--muted);border-radius:14px;
   min-height:52px;font-weight:900;font-size:15px;letter-spacing:.06em;transition:all .25s}
@@ -297,14 +299,16 @@ section{padding:clamp(72px,10vw,130px) 0;position:relative}
 .dash-note{margin-top:14px;font-size:13px;color:var(--faint);display:flex;gap:8px;align-items:flex-start}
 .dash-note svg{flex:none;margin-top:2px}
 /* Gold signal desk: dark trading terminal card (rest of site stays white) */
-.panel[data-panel="gold"] .dash{position:static;background:linear-gradient(165deg,#171b26,#0d1017 75%);
+.panel[data-panel="gold"] .dash{background:linear-gradient(165deg,#171b26,#0d1017 75%);
   border-color:rgba(255,255,255,.10);box-shadow:0 38px 72px -36px rgba(8,12,20,.55);color:#e8eaf0;
-  padding:0;overflow:hidden}
-.panel[data-panel="gold"] .signal-row,
-.panel[data-panel="gold"] .levels,
-.panel[data-panel="gold"] .dash-note{margin-inline:20px}
-.panel[data-panel="gold"] .signal-row{margin-top:18px}
-.panel[data-panel="gold"] .dash-note{margin-bottom:20px}
+  padding:clamp(22px,2.6vw,30px);overflow:hidden}
+.panel[data-panel="gold"] .signal-row{margin-top:24px}
+.panel[data-panel="gold"] .signal-btn{min-height:76px;font-size:17px}
+.panel[data-panel="gold"] .levels{margin-top:14px}
+.panel[data-panel="gold"] .level{padding:18px}
+.panel[data-panel="gold"] .dash-note{margin-top:16px}
+@media(max-width:640px){.panel[data-panel="gold"] .signal-btn{min-height:64px;font-size:15px}
+  .panel[data-panel="gold"] .level{padding:13px 11px}}
 .panel[data-panel="gold"] .signal-btn{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16);color:#aeb4c2}
 .panel[data-panel="gold"] .signal-btn small{color:#9598a1}
 .panel[data-panel="gold"] .signal-btn[data-sig="buy"][aria-pressed="true"]{background:#0a8a66;color:#fff;border-color:#0a8a66}
@@ -778,7 +782,7 @@ header.scrolled{box-shadow:0 18px 38px -28px rgba(11,24,17,.45);background:rgba(
           <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Z" stroke="currentColor" stroke-width="2.2"/><path d="M17 9h3v8a2 2 0 0 1-2 2" stroke="currentColor" stroke-width="2.2"/><path d="M8 9h5M8 13h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
             <div><b>News and trade history</b><span>Market-moving headlines beside a record of past signals and outcomes.</span></div></li>
           <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 19V9m5.5 10V5M15 19v-8m5 8V7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-            <div><b>Live charts</b><span>The XAU/USD chart, updating in front of you, with signal markers on it.</span></div></li>
+            <div><b>Live chart</b><span>The XAU/USD TradingView chart at the top of this page, updating in front of you.</span></div></li>
         </ul>
         <div class="panel-ctas">
           <a class="btn" style="background:var(--gold);color:var(--gold-ink)" href="https://gold-alert-xau-usd.vercel.app" target="_blank" rel="noopener">Open Gold Alert
@@ -788,25 +792,13 @@ header.scrolled{box-shadow:0 18px 38px -28px rgba(11,24,17,.45);background:rgba(
         </div>
       </div>
 
-      <div class="dash" aria-label="Gold Alert chart and signal preview">
-        <div class="tv-wrap" id="tvWrap">
-          <div class="gold-layer" id="dashGoldLayer">
-            <canvas class="gold-chart" id="dashGold" role="img" aria-label="Gold price chart, hourly candles for the past three days"></canvas>
-            <iframe class="tv-frame" id="dashTv" title="TradingView live XAU/USD chart, hourly candles with RSI"
-              src="https://www.tradingview.com/widgetembed/?frameElementId=dashTv&amp;symbol=OANDA%3AXAUUSD&amp;interval=60&amp;theme=dark&amp;style=1&amp;locale=en&amp;timezone=Asia%2FKarachi&amp;symboledit=1&amp;allow_symbol_change=true&amp;studies=%5B%22STD%3BRSI%22%5D&amp;hidesidetoolbar=0&amp;withdateranges=1&amp;saveimage=1&amp;toolbarbg=131722"
-              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-              tabindex="-1" aria-hidden="true"></iframe>
-            <div class="chart-price" id="dashPrice">
-            <span class="cp-sym">XAU/USD · Spot snapshot</span>
-            <span class="cp-val">$3,636.99</span>
-            <span class="cp-chg up">▲ +0.41% · past 3 days</span>
+      <div class="dash" aria-label="Gold Alert signal preview">
+        <div class="desk-head">
+          <div>
+            <p class="desk-kicker">Gold Alert · Signal desk</p>
+            <h4>One call. Three levels.</h4>
           </div>
-          <div class="tv-skeleton" role="status" aria-label="Loading TradingView live chart">
-            <div class="tv-skel-head" aria-hidden="true"><i class="tv-skel-sym"></i><i class="tv-skel-price"></i><i class="tv-skel-chg"></i></div>
-            <svg class="tv-skel-chart" viewBox="0 0 600 280" preserveAspectRatio="none" aria-hidden="true"><g class="tv-candle up" style="--d:0.00s"><line x1="35" y1="182" x2="35" y2="254"/><rect x="28" y="196" width="14" height="44" rx="2"/></g><g class="tv-candle down" style="--d:0.11s"><line x1="71" y1="174" x2="71" y2="240"/><rect x="64" y="188" width="14" height="38" rx="2"/></g><g class="tv-candle up" style="--d:0.22s"><line x1="107" y1="162" x2="107" y2="238"/><rect x="100" y="176" width="14" height="48" rx="2"/></g><g class="tv-candle down" style="--d:0.33s"><line x1="143" y1="168" x2="143" y2="230"/><rect x="136" y="182" width="14" height="34" rx="2"/></g><g class="tv-candle up" style="--d:0.44s"><line x1="179" y1="144" x2="179" y2="224"/><rect x="172" y="158" width="14" height="52" rx="2"/></g><g class="tv-candle down" style="--d:0.55s"><line x1="215" y1="152" x2="215" y2="216"/><rect x="208" y="166" width="14" height="36" rx="2"/></g><g class="tv-candle up" style="--d:0.66s"><line x1="251" y1="128" x2="251" y2="212"/><rect x="244" y="142" width="14" height="56" rx="2"/></g><g class="tv-candle up" style="--d:0.77s"><line x1="287" y1="118" x2="287" y2="194"/><rect x="280" y="132" width="14" height="48" rx="2"/></g><g class="tv-candle down" style="--d:0.88s"><line x1="323" y1="126" x2="323" y2="188"/><rect x="316" y="140" width="14" height="34" rx="2"/></g><g class="tv-candle up" style="--d:0.99s"><line x1="359" y1="102" x2="359" y2="188"/><rect x="352" y="116" width="14" height="58" rx="2"/></g><g class="tv-candle up" style="--d:1.10s"><line x1="395" y1="90" x2="395" y2="168"/><rect x="388" y="104" width="14" height="50" rx="2"/></g><g class="tv-candle down" style="--d:1.21s"><line x1="431" y1="98" x2="431" y2="162"/><rect x="424" y="112" width="14" height="36" rx="2"/></g><g class="tv-candle up" style="--d:1.32s"><line x1="467" y1="74" x2="467" y2="164"/><rect x="460" y="88" width="14" height="62" rx="2"/></g><g class="tv-candle up" style="--d:1.43s"><line x1="503" y1="62" x2="503" y2="144"/><rect x="496" y="76" width="14" height="54" rx="2"/></g><g class="tv-candle down" style="--d:1.54s"><line x1="539" y1="70" x2="539" y2="136"/><rect x="532" y="84" width="14" height="38" rx="2"/></g><g class="tv-candle up" style="--d:1.65s"><line x1="569" y1="44" x2="569" y2="138"/><rect x="562" y="58" width="14" height="66" rx="2"/></g><path class="tv-skel-line" pathLength="100" d="M22 224 C110 206 150 188 205 172 C265 154 300 140 360 118 C425 94 500 82 576 62"/><circle class="tv-skel-dot" cx="576" cy="62" r="6"/></svg>
-            <p class="tv-skel-label">Loading TradingView live chart<span class="tv-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>
-          </div>
-          </div>
+          <span class="desk-pill">Example levels</span>
         </div>
         <div class="signal-row" role="group" aria-label="Preview a signal type">
           <button class="signal-btn" type="button" data-sig="buy" aria-pressed="true">BUY<small>LONG BIAS</small></button>
@@ -822,6 +814,8 @@ header.scrolled{box-shadow:0 18px 38px -28px rgba(11,24,17,.45);background:rgba(
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 11v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="8" r="1.3" fill="currentColor"/></svg>
           <span id="sigNote">Tap a signal to see how Gold Alert lays out its levels — the level numbers are examples, not a live signal. Educational only, not financial advice.</span>
         </p>
+        <a class="btn btn-accent desk-chart-link" href="#heroStage">View live chart
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
 
@@ -1219,7 +1213,7 @@ $("#copyEmail").addEventListener("click", function(){
   }
 });
 
-/* ---------- gold chart (hero + signal desk) ---------- */
+/* ---------- gold chart (hero only — one chart on the page) ---------- */
 /* Primary chart: the official TradingView widgetembed iframe
    (OANDA:XAUUSD, 60m candles, dark theme, RSI, Asia/Karachi). The
    loading skeleton shows first and the frame fades in on its
@@ -1240,11 +1234,11 @@ var goldLoading = false, goldOnline = false;
 /* tvState flips only when a frame has verifiably loaded
    (wireTradingView); tvFallback flips ~6s after a chart comes into
    view with no handshake, revealing the snapshot canvas instead. */
-var tvState = { hero:false, dash:false };
-var tvFallback = { hero:false, dash:false };
+var tvState = { hero:false };
+var tvFallback = { hero:false };
 function setGoldBadge(){
   /* keep the hidden snapshot out of the accessibility tree until shown */
-  [["#heroGold", "#heroPrice", "hero"], ["#dashGold", "#dashPrice", "dash"]]
+  [["#heroGold", "#heroPrice", "hero"]]
   .forEach(function(pair){
     var shown = tvFallback[pair[2]] && !tvState[pair[2]];
     [pair[0], pair[1]].forEach(function(sel){
@@ -1277,7 +1271,7 @@ function updateGoldPrice(){
     chgText = (pct >= 0 ? "▲ +" : "▼ ") + pct.toFixed(2) + "% · past 3 days";
     chgClass += pct >= 0 ? " up" : " down";
   }
-  ["#heroPrice", "#dashPrice"].forEach(function(sel){
+  ["#heroPrice"].forEach(function(sel){
     var box = $(sel); if (!box) return;
     box.hidden = false;
     box.querySelector(".cp-sym").textContent = sym;
@@ -1285,7 +1279,7 @@ function updateGoldPrice(){
     var chg = box.querySelector(".cp-chg");
     chg.textContent = chgText; chg.className = chgClass;
   });
-  ["#heroGold", "#dashGold"].forEach(function(sel){
+  ["#heroGold"].forEach(function(sel){
     var cv = $(sel);
     if (cv) cv.setAttribute("aria-label",
       (goldOnline ? "Live gold chart. Spot XAU/USD " : "Gold chart snapshot from " + GOLD_SNAPSHOT_LABEL + ". Spot XAU/USD ") +
@@ -1354,7 +1348,7 @@ function drawGold(cv){
   ctx.fillStyle = "#171106"; ctx.textAlign = "center";
   ctx.fillText(chip, cxp + cw/2, cyp + ch/2 + .5*d);
 }
-function drawGoldAll(){ drawGold($("#heroGold")); drawGold($("#dashGold")); }
+function drawGoldAll(){ drawGold($("#heroGold")); }
 function loadGold(){
   if (goldLoading) return;
   goldLoading = true;
@@ -1458,13 +1452,12 @@ function wireTradingView(frameSel, layerSel, key){
       setGoldBadge();
     }, 6000); /* ~6s with no handshake: snapshot fallback */
   }
-  /* load only restarts the asking (covers the lazy Products frame
-     loading on scroll, and a frame that finished before this ran) */
+  /* load only restarts the asking (covers a frame that finished
+     before this ran) */
   frame.addEventListener("load", startPolling);
   startPolling();
-  /* The 6s clock starts when the chart is actually in view, so the
-     lazy Products chart never falls back before it has had its
-     chance to load; the hero chart is in view immediately. */
+  /* The 6s clock starts when the chart is actually in view; the
+     hero chart is in view immediately. */
   if ("IntersectionObserver" in window){
     var io = new IntersectionObserver(function(entries){
       if (entries[0].isIntersecting){ io.disconnect(); startFallbackTimer(); }
@@ -1473,7 +1466,6 @@ function wireTradingView(frameSel, layerSel, key){
   } else startFallbackTimer();
 }
 wireTradingView("#heroTv", "#heroGoldLayer", "hero");
-wireTradingView("#dashTv", "#dashGoldLayer", "dash");
 
 /* loading skeleton first; snapshot data is ready behind it if the
    TradingView handshake never comes */
@@ -1529,8 +1521,8 @@ $$("[data-goto-pricing]").forEach(function(a){
 });
 
 /* ---------- Gold Alert signal preview ---------- */
-/* The chart above is the TradingView widget, with our snapshot
-   canvas (see GOLD_SNAPSHOT) as the blocked-embed fallback. */
+/* The live chart is the hero TradingView widget; this desk only
+   previews how a signal's levels are laid out. */
 var scenarios = {
   buy:  { entry:"2,384.50", sl:"2,371.20", tp:"2,412.00",
           note:"BUY layout: entry with stop-loss below and target above. These level numbers are examples, not a live signal." },
