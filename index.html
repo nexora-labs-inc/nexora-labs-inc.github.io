@@ -37,7 +37,7 @@ button{font-family:inherit;cursor:pointer}
 .skip{position:absolute;left:16px;top:-60px;z-index:200;background:var(--gold);color:var(--gold-ink);
   padding:10px 18px;border-radius:10px;font-weight:700;transition:top .2s}
 .skip:focus{top:12px}
-.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.wrap{width:min(1440px,100% - 48px);margin-inline:auto}
 @media(max-width:640px){.wrap{width:calc(100% - 32px)}}
 .mono{font-family:var(--mono)}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.02;letter-spacing:-.015em;margin:0}
@@ -79,7 +79,7 @@ header{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);-webkit-back
   background-size:72px 72px;
   -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%);
   mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%)}
-.hero-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center}
+.hero-inner{position:relative;display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(28px,4vw,56px);align-items:center}
 @media(max-width:960px){.hero-inner{grid-template-columns:1fr}}
 .hero h1{font-size:clamp(46px,7.4vw,96px);font-weight:700}
 .hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
@@ -93,14 +93,14 @@ header{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);-webkit-back
 .hero-meta b{color:var(--muted);font-weight:600}
 
 /* signature stage */
-.stage{position:relative;border:1px solid var(--line2);border-radius:22px;background:linear-gradient(160deg,var(--panel2),var(--bg2) 70%);
-  padding:18px;box-shadow:0 34px 64px -34px rgba(20,40,30,.30)}
+.stage{position:relative;border:1px solid rgba(255,255,255,.10);border-radius:22px;background:linear-gradient(160deg,#171b26,#0d1017 72%);
+  padding:18px;box-shadow:0 38px 72px -34px rgba(8,12,20,.55);color:#e8eaf0}
 .stage-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .stage-head .dots{display:flex;gap:6px}
-.stage-head .dots i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
-.stage-title{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.stage-live{margin-left:auto;display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;color:var(--thread)}
-.stage-live i{width:8px;height:8px;border-radius:50%;background:var(--thread);animation:pulse 1.8s infinite}
+.stage-head .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22)}
+.stage-title{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#aeb4c2}
+.stage-live{margin-left:auto;display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;color:#2fd3a6}
+.stage-live i{width:8px;height:8px;border-radius:50%;background:#2fd3a6;animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(6,122,92,.45)}70%{box-shadow:0 0 0 9px rgba(6,122,92,0)}100%{box-shadow:0 0 0 0 rgba(6,122,92,0)}}
 /* hero stage view: TradingView live gold chart (Gold) crossfades with
    the woven-thread canvas (TextileFlow). Fixed height, zero layout
@@ -108,42 +108,43 @@ header{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);-webkit-back
    snapshot canvas: it only fades in once it has really loaded, so
    where embeds are blocked (some previews) the snapshot chart stays
    visible instead of a blank/loading frame. */
-.stage-view{position:relative;width:100%;height:380px;border-radius:14px;overflow:hidden;
-  background:linear-gradient(180deg,#fdfefd,#f6faf7);box-shadow:inset 0 0 0 1px var(--line)}
-@media(max-width:640px){.stage-view{height:320px}}
-.gold-layer{position:absolute;inset:0;z-index:1;background:#ffffff}
+.stage-view{position:relative;width:100%;height:520px;border-radius:14px;overflow:hidden;
+  background:#131722;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+@media(max-width:960px){.stage-view{height:460px}}
+@media(max-width:640px){.stage-view{height:400px}}
+.gold-layer{position:absolute;inset:0;z-index:1;background:#131722}
 .gold-chart{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tv-frame{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;display:block;
-  background:#ffffff;opacity:0;pointer-events:none;transition:opacity .5s ease}
+  background:#131722;opacity:0;pointer-events:none;transition:opacity .5s ease}
 .gold-layer.tv-on .tv-frame{opacity:1;pointer-events:auto}
 .gold-layer.tv-on .chart-price{opacity:0}
 .chart-price{position:absolute;top:14px;left:16px;z-index:3;pointer-events:none;transition:opacity .35s ease}
 .chart-price .cp-sym{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--faint)}
+  text-transform:uppercase;color:#9598a1}
 .chart-price .cp-val{display:block;font-family:var(--display);font-weight:700;font-size:27px;
-  line-height:1.15;color:var(--ink)}
-.chart-price .cp-chg{display:block;font-family:var(--mono);font-size:12px;color:var(--muted)}
-.chart-price .cp-chg.up{color:var(--thread)} .chart-price .cp-chg.down{color:var(--red)}
+  line-height:1.15;color:#ffffff}
+.chart-price .cp-chg{display:block;font-family:var(--mono);font-size:12px;color:#aeb4c2}
+.chart-price .cp-chg.up{color:#26a69a} .chart-price .cp-chg.down{color:#ef5350}
 #heroCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:2;
-  background:#f8fbf9;
+  background:#131722;
   opacity:0;pointer-events:none;transition:opacity .55s ease}
 .stage[data-mode="textile"] #heroCanvas{opacity:1;pointer-events:auto}
 .stage[data-mode="textile"] .gold-layer{visibility:hidden}
 .tv-fallback{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;
-  font-size:13.5px;color:var(--muted)}
+  font-size:13.5px;color:#aeb4c2}
 .stage[data-mode="textile"] .tv-fallback{display:none}
-.tv-fallback a{color:var(--gold);font-weight:800;text-underline-offset:3px;
-  border:1px solid rgba(156,109,8,.45);border-radius:999px;padding:7px 14px;text-decoration:none;
-  min-height:38px;display:inline-flex;align-items:center;background:#ffffff}
-.tv-fallback a:hover{background:rgba(233,180,76,.14)}
+.tv-fallback a{color:#e9b44c;font-weight:800;text-underline-offset:3px;
+  border:1px solid rgba(233,180,76,.55);border-radius:999px;padding:7px 14px;text-decoration:none;
+  min-height:38px;display:inline-flex;align-items:center;background:rgba(233,180,76,.08)}
+.tv-fallback a:hover{background:rgba(233,180,76,.18)}
 .stage-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
-.mode-switch{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px}
-.mode-switch button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:14.5px;
+.mode-switch{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px}
+.mode-switch button{border:0;background:transparent;color:#aeb4c2;font-weight:800;font-size:14.5px;
   min-height:42px;padding:8px 18px;border-radius:999px;transition:background .3s,color .3s}
-.mode-switch button[aria-pressed="true"][data-mode="gold"]{background:var(--gold);color:var(--gold-ink)}
-.mode-switch button[aria-pressed="true"][data-mode="textile"]{background:var(--thread);color:var(--thread-ink)}
-.stage-caption{color:var(--muted);font-size:14.5px;flex:1;min-width:180px}
-.stage-caption b{color:var(--ink)}
+.mode-switch button[aria-pressed="true"][data-mode="gold"]{background:#e9b44c;color:#171106}
+.mode-switch button[aria-pressed="true"][data-mode="textile"]{background:#0a8a66;color:#ffffff}
+.stage-caption{color:#aeb4c2;font-size:14.5px;flex:1;min-width:180px}
+.stage-caption b{color:#ffffff}
 
 /* ticker */
 .ticker{margin-top:clamp(44px,6vw,76px);border-block:1px solid var(--line);overflow:hidden;padding:14px 0;
@@ -200,6 +201,12 @@ section{padding:clamp(72px,10vw,130px) 0;position:relative}
 .panel{display:none}
 .panel.active{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,4.5vw,64px);align-items:start}
 @media(max-width:960px){.panel.active{grid-template-columns:1fr}}
+/* Gold panel: intro on top, chart full-width and wide below it */
+.panel[data-panel="gold"].active{grid-template-columns:1fr}
+.panel[data-panel="gold"] .feat{grid-template-columns:1fr 1fr;column-gap:44px}
+.panel[data-panel="gold"] .feat li:nth-last-child(2){border-bottom:1px solid var(--line)}
+@media(max-width:720px){.panel[data-panel="gold"] .feat{grid-template-columns:1fr}
+  .panel[data-panel="gold"] .feat li:nth-last-child(2){border-bottom:0}}
 .panel h3{font-size:clamp(30px,3.6vw,44px);font-weight:700}
 .panel .tag{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
 .panel[data-panel="gold"] .tag{color:var(--gold)}
@@ -226,9 +233,10 @@ section{padding:clamp(72px,10vw,130px) 0;position:relative}
 .pill{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
   border:1px solid var(--line2);border-radius:999px;padding:6px 12px;color:var(--muted)}
 /* live gold chart: fixed height from the start, zero layout shift */
-.tv-wrap{position:relative;width:100%;height:460px;border-radius:14px;overflow:hidden;
-  background:linear-gradient(180deg,#fdfefd,#f6faf7);box-shadow:inset 0 0 0 1px var(--line)}
-@media(max-width:640px){.tv-wrap{height:380px}}
+.tv-wrap{position:relative;width:100%;height:560px;border-radius:14px;overflow:hidden;
+  background:#131722;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+@media(max-width:960px){.tv-wrap{height:500px}}
+@media(max-width:640px){.tv-wrap{height:430px}}
 .tv-open{margin-left:auto;color:var(--gold);font-weight:800;text-underline-offset:3px;
   border:1px solid rgba(156,109,8,.45);border-radius:999px;padding:7px 14px;text-decoration:none;
   min-height:38px;display:inline-flex;align-items:center;background:#ffffff;
@@ -254,6 +262,28 @@ section{padding:clamp(72px,10vw,130px) 0;position:relative}
 .level.entry .v{color:var(--gold)} .level.sl .v{color:var(--red)} .level.tp .v{color:var(--thread)}
 .dash-note{margin-top:14px;font-size:13px;color:var(--faint);display:flex;gap:8px;align-items:flex-start}
 .dash-note svg{flex:none;margin-top:2px}
+/* Gold signal desk: dark trading terminal card (rest of site stays white) */
+.panel[data-panel="gold"] .dash{position:static;background:linear-gradient(165deg,#171b26,#0d1017 75%);
+  border-color:rgba(255,255,255,.10);box-shadow:0 38px 72px -36px rgba(8,12,20,.55);color:#e8eaf0}
+.panel[data-panel="gold"] .dash-head .sub{color:#9598a1}
+.panel[data-panel="gold"] .pill{border-color:rgba(255,255,255,.18);color:#aeb4c2}
+.panel[data-panel="gold"] .tv-credit{color:#9598a1}
+.panel[data-panel="gold"] .tv-credit a{color:#e9b44c}
+.panel[data-panel="gold"] .tv-credit .live-dot{color:#2fd3a6}
+.panel[data-panel="gold"] .tv-credit .live-dot i{background:#2fd3a6}
+.panel[data-panel="gold"] .tv-open{color:#e9b44c;border-color:rgba(233,180,76,.55);background:rgba(233,180,76,.08)}
+.panel[data-panel="gold"] .tv-open:hover{background:rgba(233,180,76,.18)}
+.panel[data-panel="gold"] .signal-btn{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16);color:#aeb4c2}
+.panel[data-panel="gold"] .signal-btn small{color:#9598a1}
+.panel[data-panel="gold"] .signal-btn[data-sig="buy"][aria-pressed="true"]{background:#0a8a66;color:#fff;border-color:#0a8a66}
+.panel[data-panel="gold"] .signal-btn[data-sig="sell"][aria-pressed="true"]{background:#cf3f2c;color:#fff;border-color:#cf3f2c}
+.panel[data-panel="gold"] .signal-btn[data-sig="wait"][aria-pressed="true"]{background:#e9b44c;color:#171106;border-color:#e9b44c}
+.panel[data-panel="gold"] .level{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.10)}
+.panel[data-panel="gold"] .level .k{color:#9598a1}
+.panel[data-panel="gold"] .level.entry .v{color:#e9b44c}
+.panel[data-panel="gold"] .level.sl .v{color:#ef5350}
+.panel[data-panel="gold"] .level.tp .v{color:#26a69a}
+.panel[data-panel="gold"] .dash-note{color:#9598a1}
 
 /* textile board */
 .board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -490,7 +520,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 40px;background:var(--bg2
         <div class="gold-layer" id="heroGoldLayer">
           <canvas class="gold-chart" id="heroGold" role="img" aria-label="Gold price chart, hourly candles for the past three days"></canvas>
           <iframe class="tv-frame" id="heroTv" title="TradingView live XAU/USD chart, hourly candles with RSI"
-            src="https://www.tradingview.com/widgetembed/?frameElementId=heroTv&amp;symbol=OANDA%3AXAUUSD&amp;interval=60&amp;theme=light&amp;style=1&amp;locale=en&amp;timezone=Asia%2FKarachi&amp;symboledit=1&amp;allow_symbol_change=true&amp;studies=%5B%22STD%3BRSI%22%5D&amp;hidesidetoolbar=0&amp;withdateranges=1&amp;saveimage=1&amp;toolbarbg=ffffff"
+            src="https://www.tradingview.com/widgetembed/?frameElementId=heroTv&amp;symbol=OANDA%3AXAUUSD&amp;interval=60&amp;theme=dark&amp;style=1&amp;locale=en&amp;timezone=Asia%2FKarachi&amp;symboledit=1&amp;allow_symbol_change=true&amp;studies=%5B%22STD%3BRSI%22%5D&amp;hidesidetoolbar=0&amp;withdateranges=1&amp;saveimage=1&amp;toolbarbg=131722"
             loading="eager" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
             tabindex="-1" aria-hidden="true"></iframe>
           <div class="chart-price" id="heroPrice">
@@ -565,7 +595,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 40px;background:var(--bg2
           <div class="gold-layer" id="dashGoldLayer">
             <canvas class="gold-chart" id="dashGold" role="img" aria-label="Gold price chart, hourly candles for the past three days"></canvas>
             <iframe class="tv-frame" id="dashTv" title="TradingView live XAU/USD chart, hourly candles with RSI"
-              src="https://www.tradingview.com/widgetembed/?frameElementId=dashTv&amp;symbol=OANDA%3AXAUUSD&amp;interval=60&amp;theme=light&amp;style=1&amp;locale=en&amp;timezone=Asia%2FKarachi&amp;symboledit=1&amp;allow_symbol_change=true&amp;studies=%5B%22STD%3BRSI%22%5D&amp;hidesidetoolbar=0&amp;withdateranges=1&amp;saveimage=1&amp;toolbarbg=ffffff"
+              src="https://www.tradingview.com/widgetembed/?frameElementId=dashTv&amp;symbol=OANDA%3AXAUUSD&amp;interval=60&amp;theme=dark&amp;style=1&amp;locale=en&amp;timezone=Asia%2FKarachi&amp;symboledit=1&amp;allow_symbol_change=true&amp;studies=%5B%22STD%3BRSI%22%5D&amp;hidesidetoolbar=0&amp;withdateranges=1&amp;saveimage=1&amp;toolbarbg=131722"
               loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
               tabindex="-1" aria-hidden="true"></iframe>
             <div class="chart-price" id="dashPrice">
@@ -992,7 +1022,7 @@ $("#copyEmail").addEventListener("click", function(){
 
 /* ---------- gold chart (hero + signal desk) ---------- */
 /* Primary chart: the official TradingView widgetembed iframe
-   (OANDA:XAUUSD, 60m candles, light theme, RSI, Asia/Karachi) layered
+   (OANDA:XAUUSD, 60m candles, dark theme, RSI, Asia/Karachi) layered
    over our snapshot canvas. Some previews block embedded frames AND
    external fetches, which used to leave the chart blank/loading — so
    real recent data is baked in below as a snapshot (spot XAU/USD from
@@ -1089,7 +1119,7 @@ function drawGold(cv){
   var W = Math.round(r.width * d), H = Math.round(r.height * d);
   if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
   var ctx = cv.getContext("2d");
-  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#131722"; ctx.fillRect(0, 0, W, H);
   var padL = 14*d, padR = 92*d, padT = 86*d, padB = 28*d;
   var iw = W - padL - padR, ih = H - padT - padB;
   var lo = Infinity, hi = -Infinity;
@@ -1102,23 +1132,23 @@ function drawGold(cv){
   ctx.textBaseline = "middle";
   for (var g = 0; g <= 4; g++){
     var gv = lo + (hi - lo) * g / 4, gy = y(gv);
-    ctx.strokeStyle = "rgba(18,40,30,.09)"; ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(255,255,255,.07)"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(padL + iw, gy); ctx.stroke();
-    ctx.fillStyle = "rgba(67,83,74,.85)"; ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(209,212,220,.75)"; ctx.textAlign = "left";
     ctx.fillText(Math.round(gv).toLocaleString("en-US"), padL + iw + 8*d, gy);
   }
   /* candles */
   var n = goldCandles.length, step = iw / n, bodyW = Math.max(2*d, step * .62);
   goldCandles.forEach(function(k, i){
     var cx = padL + step * (i + .5), up = k.c >= k.o;
-    ctx.strokeStyle = up ? "#0a8a66" : "#cf3f2c"; ctx.lineWidth = Math.max(1, d);
+    ctx.strokeStyle = up ? "#26a69a" : "#ef5350"; ctx.lineWidth = Math.max(1, d);
     ctx.beginPath(); ctx.moveTo(cx, y(k.h)); ctx.lineTo(cx, y(k.l)); ctx.stroke();
-    ctx.fillStyle = up ? "#0a8a66" : "#cf3f2c";
+    ctx.fillStyle = up ? "#26a69a" : "#ef5350";
     var top = y(Math.max(k.o, k.c)), hgt = Math.max(1.5*d, Math.abs(y(k.o) - y(k.c)));
     ctx.fillRect(cx - bodyW/2, top, bodyW, hgt);
   });
   /* time labels */
-  ctx.fillStyle = "rgba(67,83,74,.85)"; ctx.textAlign = "center";
+  ctx.fillStyle = "rgba(209,212,220,.75)"; ctx.textAlign = "center";
   for (var t = 0; t < n; t += 18){
     var dt = new Date(goldCandles[t].t);
     var label = dt.toLocaleDateString("en-GB", {day:"numeric", month:"short"}) + " " +
@@ -1127,7 +1157,7 @@ function drawGold(cv){
   }
   /* live spot line + chip */
   var live = goldSpot || goldCandles[n - 1].c, ly = y(live);
-  ctx.strokeStyle = "rgba(156,109,8,.75)"; ctx.lineWidth = Math.max(1, d);
+  ctx.strokeStyle = "rgba(233,180,76,.85)"; ctx.lineWidth = Math.max(1, d);
   ctx.setLineDash([5*d, 4*d]);
   ctx.beginPath(); ctx.moveTo(padL, ly); ctx.lineTo(padL + iw, ly); ctx.stroke();
   ctx.setLineDash([]);
@@ -1135,11 +1165,11 @@ function drawGold(cv){
   ctx.font = "600 " + (11*d) + "px 'IBM Plex Mono', monospace";
   var cw = ctx.measureText(chip).width + 14*d, ch = 20*d;
   var cxp = padL + iw + 4*d, cyp = Math.max(4*d, Math.min(H - ch - 4*d, ly - ch/2));
-  ctx.fillStyle = "#9c6d08";
+  ctx.fillStyle = "#e9b44c";
   ctx.beginPath();
   if (ctx.roundRect) ctx.roundRect(cxp, cyp, cw, ch, 6*d); else ctx.rect(cxp, cyp, cw, ch);
   ctx.fill();
-  ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
+  ctx.fillStyle = "#171106"; ctx.textAlign = "center";
   ctx.fillText(chip, cxp + cw/2, cyp + ch/2 + .5*d);
 }
 function drawGoldAll(){ drawGold($("#heroGold")); drawGold($("#dashGold")); }
@@ -1270,7 +1300,7 @@ window.addEventListener("resize", function(){
   }, 120);
 });
 function lerp(a,b,t){ return a + (b - a) * t; }
-var THREAD = "rgb(8,140,102)";
+var THREAD = "rgb(47,211,166)";
 
 function drawHero(time){
   var W = hero.width, H = hero.height;
@@ -1279,13 +1309,13 @@ function drawHero(time){
   var padX = 26*dpr, padY = 30*dpr;
   var iw = W - padX*2, ih = H - padY*2;
   /* grid */
-  hctx.strokeStyle = "rgba(18,40,30,.10)"; hctx.lineWidth = 1;
+  hctx.strokeStyle = "rgba(255,255,255,.08)"; hctx.lineWidth = 1;
   for (var g = 0; g <= 4; g++){
     var gy = padY + ih * g / 4;
     hctx.beginPath(); hctx.moveTo(padX, gy); hctx.lineTo(W-padX, gy); hctx.stroke();
   }
   /* warp threads */
-  hctx.strokeStyle = "rgba(8,140,102,.20)";
+  hctx.strokeStyle = "rgba(47,211,166,.22)";
   for (var wx = 0; wx <= 16; wx++){
     var x = padX + iw * wx / 16;
     hctx.beginPath();
@@ -1309,8 +1339,8 @@ function drawHero(time){
     pts.push([padX + iw*t, padY + ih*(1 - val)]);
   }
   var grad = hctx.createLinearGradient(0, padY, 0, H - padY);
-  grad.addColorStop(0, "rgba(8,140,102,.20)");
-  grad.addColorStop(1, "rgba(8,140,102,0)");
+  grad.addColorStop(0, "rgba(47,211,166,.22)");
+  grad.addColorStop(1, "rgba(47,211,166,0)");
   hctx.beginPath();
   pts.forEach(function(p,i){ i ? hctx.lineTo(p[0],p[1]) : hctx.moveTo(p[0],p[1]); });
   hctx.lineTo(W-padX, H-padY); hctx.lineTo(padX, H-padY); hctx.closePath();
@@ -1325,7 +1355,7 @@ function drawHero(time){
   var pi = Math.max(0, Math.min(N, Math.floor(pt * N)));
   var pp = pts[pi];
   hctx.beginPath(); hctx.arc(pp[0], pp[1], 5*dpr, 0, Math.PI*2);
-  hctx.fillStyle = "#fff"; hctx.fill();
+  hctx.fillStyle = "#131722"; hctx.fill();
   hctx.beginPath(); hctx.arc(pp[0], pp[1], 9*dpr, 0, Math.PI*2);
   hctx.strokeStyle = THREAD; hctx.lineWidth = 2*dpr; hctx.stroke();
   /* end label chip */
@@ -1333,12 +1363,12 @@ function drawHero(time){
   hctx.font = "600 " + (11*dpr) + "px 'IBM Plex Mono', monospace";
   var tw = hctx.measureText(label).width + 18*dpr;
   var cx = Math.min(W - padX - tw, last[0] - tw/2), cy = Math.max(8*dpr, last[1] - 38*dpr);
-  hctx.fillStyle = "rgba(255,255,255,.94)";
+  hctx.fillStyle = "rgba(19,23,34,.94)";
   hctx.strokeStyle = THREAD; hctx.lineWidth = 1.2*dpr;
   hctx.beginPath();
   if (hctx.roundRect) hctx.roundRect(cx, cy, tw, 24*dpr, 8*dpr); else hctx.rect(cx, cy, tw, 24*dpr);
   hctx.fill(); hctx.stroke();
-  hctx.fillStyle = "#067a5c"; hctx.textBaseline = "middle";
+  hctx.fillStyle = "#2fd3a6"; hctx.textBaseline = "middle";
   hctx.fillText(label, cx + 9*dpr, cy + 12.5*dpr);
 }
 var heroStart = performance.now();
