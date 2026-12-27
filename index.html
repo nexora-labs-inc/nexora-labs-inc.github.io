@@ -95,23 +95,14 @@ header{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);-webkit-back
 /* signature stage */
 .stage{position:relative;border:1px solid rgba(255,255,255,.10);border-radius:22px;background:linear-gradient(160deg,#171b26,#0d1017 72%);
   padding:0;overflow:hidden;box-shadow:0 38px 72px -34px rgba(8,12,20,.55);color:#e8eaf0}
-.stage-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:18px 18px 0}
-.stage-head .dots{display:flex;gap:6px}
-.stage-head .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22)}
-.stage-title{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#aeb4c2}
-.stage-live{margin-left:auto;display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;color:#2fd3a6}
-.stage-live i{width:8px;height:8px;border-radius:50%;background:#2fd3a6;animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(6,122,92,.45)}70%{box-shadow:0 0 0 9px rgba(6,122,92,0)}100%{box-shadow:0 0 0 0 rgba(6,122,92,0)}}
-/* hero stage view: TradingView live gold chart (Gold) crossfades with
-   the woven-thread canvas (TextileFlow). Fixed height, zero layout
-   shift. Loading order is deliberate: the dark TradingView loading
-   skeleton shows first, the official widgetembed iframe fades in on
-   its widgetReady handshake, and our snapshot canvas only appears if
-   TradingView is blocked / not ready after ~6s (preview fallback). */
-/* chart is full-bleed: flush with the card's left, right and bottom
-   walls, radius only on the outer card (overflow hidden above) */
+/* hero chart: TradingView live gold chart, full-bleed flush with
+   every wall of the card (radius only on the outer card). Fixed
+   height, zero layout shift. The dark loading skeleton shows
+   first, the widget iframe fades in on its widgetReady handshake,
+   and the snapshot canvas only appears if TradingView is blocked. */
 .stage-view{position:relative;width:100%;height:520px;border-radius:0;overflow:hidden;
-  background:#131722;border-top:1px solid rgba(255,255,255,.08)}
+  background:#131722}
 @media(max-width:960px){.stage-view{height:460px}}
 @media(max-width:640px){.stage-view{height:400px}}
 .gold-layer{position:absolute;inset:0;z-index:1;background:#131722}
@@ -193,26 +184,6 @@ header{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);-webkit-back
   line-height:1.15;color:#ffffff}
 .chart-price .cp-chg{display:block;font-family:var(--mono);font-size:12px;color:#aeb4c2}
 .chart-price .cp-chg.up{color:#26a69a} .chart-price .cp-chg.down{color:#ef5350}
-#heroCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:2;
-  background:#131722;
-  opacity:0;pointer-events:none;transition:opacity .55s ease}
-.stage[data-mode="textile"] #heroCanvas{opacity:1;pointer-events:auto}
-.stage[data-mode="textile"] .gold-layer{visibility:hidden}
-.tv-fallback{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px;
-  padding:0 18px;font-size:13.5px;color:#aeb4c2}
-.stage[data-mode="textile"] .tv-fallback{display:none}
-.tv-fallback a{color:#e9b44c;font-weight:800;text-underline-offset:3px;
-  border:1px solid rgba(233,180,76,.55);border-radius:999px;padding:7px 14px;text-decoration:none;
-  min-height:38px;display:inline-flex;align-items:center;background:rgba(233,180,76,.08)}
-.tv-fallback a:hover{background:rgba(233,180,76,.18)}
-.stage-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0;padding:0 18px 16px}
-.mode-switch{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px}
-.mode-switch button{border:0;background:transparent;color:#aeb4c2;font-weight:800;font-size:14.5px;
-  min-height:42px;padding:8px 18px;border-radius:999px;transition:background .3s,color .3s}
-.mode-switch button[aria-pressed="true"][data-mode="gold"]{background:#e9b44c;color:#171106}
-.mode-switch button[aria-pressed="true"][data-mode="textile"]{background:#0a8a66;color:#ffffff}
-.stage-caption{color:#aeb4c2;font-size:14.5px;flex:1;min-width:180px}
-.stage-caption b{color:#ffffff}
 
 /* ticker */
 .ticker{margin-top:clamp(44px,6vw,76px);border-block:1px solid var(--line);overflow:hidden;padding:14px 0;
@@ -301,21 +272,11 @@ section{padding:clamp(72px,10vw,130px) 0;position:relative}
 .pill{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
   border:1px solid var(--line2);border-radius:999px;padding:6px 12px;color:var(--muted)}
 /* live gold chart: fixed height, zero layout shift, full-bleed flush
-   with the card's left, right and bottom walls */
+   with the card's top, left and right walls; signal panel below it */
 .tv-wrap{position:relative;width:100%;height:560px;border-radius:0;overflow:hidden;
-  background:#131722;border-top:1px solid rgba(255,255,255,.08)}
+  background:#131722}
 @media(max-width:960px){.tv-wrap{height:500px}}
 @media(max-width:640px){.tv-wrap{height:430px}}
-.tv-open{margin-left:auto;color:var(--gold);font-weight:800;text-underline-offset:3px;
-  border:1px solid rgba(156,109,8,.45);border-radius:999px;padding:7px 14px;text-decoration:none;
-  min-height:38px;display:inline-flex;align-items:center;background:#ffffff;
-  font-family:var(--font);font-size:13.5px;letter-spacing:0;text-transform:none}
-.tv-open:hover{background:rgba(233,180,76,.14)}
-.tv-credit{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--faint)}
-.tv-credit a{color:var(--gold);font-weight:600;text-underline-offset:3px}
-.tv-credit .live-dot{display:inline-flex;align-items:center;gap:7px;color:var(--thread);font-weight:600}
-.tv-credit .live-dot i{width:8px;height:8px;border-radius:50%;background:var(--thread);animation:pulse 1.8s infinite}
 .signal-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .signal-btn{border:1px solid var(--line2);background:#ffffff;color:var(--muted);border-radius:14px;
   min-height:52px;font-weight:900;font-size:15px;letter-spacing:.06em;transition:all .25s}
@@ -335,20 +296,11 @@ section{padding:clamp(72px,10vw,130px) 0;position:relative}
 .panel[data-panel="gold"] .dash{position:static;background:linear-gradient(165deg,#171b26,#0d1017 75%);
   border-color:rgba(255,255,255,.10);box-shadow:0 38px 72px -36px rgba(8,12,20,.55);color:#e8eaf0;
   padding:0;overflow:hidden}
-.panel[data-panel="gold"] .dash-head{padding:20px 20px 0;margin-bottom:12px}
-.panel[data-panel="gold"] .tv-credit,
 .panel[data-panel="gold"] .signal-row,
 .panel[data-panel="gold"] .levels,
 .panel[data-panel="gold"] .dash-note{margin-inline:20px}
-.panel[data-panel="gold"] .dash-note{margin-bottom:16px}
-.panel[data-panel="gold"] .dash-head .sub{color:#9598a1}
-.panel[data-panel="gold"] .pill{border-color:rgba(255,255,255,.18);color:#aeb4c2}
-.panel[data-panel="gold"] .tv-credit{color:#9598a1}
-.panel[data-panel="gold"] .tv-credit a{color:#e9b44c}
-.panel[data-panel="gold"] .tv-credit .live-dot{color:#2fd3a6}
-.panel[data-panel="gold"] .tv-credit .live-dot i{background:#2fd3a6}
-.panel[data-panel="gold"] .tv-open{color:#e9b44c;border-color:rgba(233,180,76,.55);background:rgba(233,180,76,.08)}
-.panel[data-panel="gold"] .tv-open:hover{background:rgba(233,180,76,.18)}
+.panel[data-panel="gold"] .signal-row{margin-top:18px}
+.panel[data-panel="gold"] .dash-note{margin-bottom:20px}
 .panel[data-panel="gold"] .signal-btn{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16);color:#aeb4c2}
 .panel[data-panel="gold"] .signal-btn small{color:#9598a1}
 .panel[data-panel="gold"] .signal-btn[data-sig="buy"][aria-pressed="true"]{background:#0a8a66;color:#fff;border-color:#0a8a66}
@@ -587,21 +539,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 40px;background:var(--bg2
       </div>
     </div>
 
-    <div class="stage" id="heroStage" data-mode="gold" aria-label="Gold Alert chart and TextileFlow AI preview. Switch between the two.">
-      <div class="stage-head">
-        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="stage-title" id="stageTitle">Gold Alert · XAU/USD</span>
-        <span class="stage-live"><i aria-hidden="true"></i><span id="stageBadge">LOADING</span></span>
-      </div>
-      <div class="stage-foot">
-        <div class="mode-switch" role="group" aria-label="Preview mode">
-          <button type="button" data-mode="gold" aria-pressed="true">Gold Alert</button>
-          <button type="button" data-mode="textile" aria-pressed="false">TextileFlow</button>
-        </div>
-        <p class="stage-caption" id="stageCaption"><b>Loading TradingView live chart…</b> XAU/USD hourly OANDA candles with RSI, straight from TradingView.</p>
-      </div>
-      <p class="tv-fallback"><span id="heroSnapNote">Loading the live XAU/USD chart from TradingView…</span>
-        <a href="https://www.tradingview.com/chart/?symbol=OANDA%3AXAUUSD" target="_blank" rel="noopener">Open live XAU/USD in TradingView ↗</a></p>
+    <div class="stage" id="heroStage" aria-label="Gold Alert live XAU/USD chart">
       <div class="stage-view">
         <div class="gold-layer" id="heroGoldLayer">
           <canvas class="gold-chart" id="heroGold" role="img" aria-label="Gold price chart, hourly candles for the past three days"></canvas>
@@ -620,7 +558,6 @@ footer{border-top:1px solid var(--line);padding:64px 0 40px;background:var(--bg2
             <p class="tv-skel-label">Loading TradingView live chart<span class="tv-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>
           </div>
         </div>
-        <canvas id="heroCanvas" role="img" aria-hidden="true" aria-label="Animated woven thread following a textile order from booking to invoice"></canvas>
       </div>
     </div>
   </div>
@@ -669,29 +606,6 @@ footer{border-top:1px solid var(--line);padding:64px 0 40px;background:var(--bg2
       </div>
 
       <div class="dash" aria-label="Gold Alert chart and signal preview">
-        <div class="dash-head">
-          <div><div class="name">Gold Alert</div><div class="sub">XAU/USD · Signal desk</div></div>
-          <span class="pill" id="dashPill">Loading TradingView · 1h candles</span>
-        </div>
-        <div class="tv-credit">
-          <span class="live-dot"><i aria-hidden="true"></i><span id="dashLiveBadge">LOADING</span></span>
-          <span id="tvCreditText">Loading the live XAU/USD chart from TradingView…</span>
-          <a class="tv-open" href="https://www.tradingview.com/chart/?symbol=OANDA%3AXAUUSD" target="_blank" rel="noopener">Open in TradingView ↗</a>
-        </div>
-        <div class="signal-row" role="group" aria-label="Preview a signal type">
-          <button class="signal-btn" type="button" data-sig="buy" aria-pressed="true">BUY<small>LONG BIAS</small></button>
-          <button class="signal-btn" type="button" data-sig="wait" aria-pressed="false">WAIT<small>NO TRADE</small></button>
-          <button class="signal-btn" type="button" data-sig="sell" aria-pressed="false">SELL<small>SHORT BIAS</small></button>
-        </div>
-        <div class="levels">
-          <div class="level entry"><div class="k">Entry</div><div class="v" id="lvEntry">—</div></div>
-          <div class="level sl"><div class="k">Stop-loss</div><div class="v" id="lvSl">—</div></div>
-          <div class="level tp"><div class="k">Target</div><div class="v" id="lvTp">—</div></div>
-        </div>
-        <p class="dash-note">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 11v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="8" r="1.3" fill="currentColor"/></svg>
-          <span id="sigNote">Tap a signal to see how Gold Alert lays out its levels — the level numbers are examples, not a live signal. Educational only, not financial advice.</span>
-        </p>
         <div class="tv-wrap" id="tvWrap">
           <div class="gold-layer" id="dashGoldLayer">
             <canvas class="gold-chart" id="dashGold" role="img" aria-label="Gold price chart, hourly candles for the past three days"></canvas>
@@ -711,6 +625,20 @@ footer{border-top:1px solid var(--line);padding:64px 0 40px;background:var(--bg2
           </div>
           </div>
         </div>
+        <div class="signal-row" role="group" aria-label="Preview a signal type">
+          <button class="signal-btn" type="button" data-sig="buy" aria-pressed="true">BUY<small>LONG BIAS</small></button>
+          <button class="signal-btn" type="button" data-sig="wait" aria-pressed="false">WAIT<small>NO TRADE</small></button>
+          <button class="signal-btn" type="button" data-sig="sell" aria-pressed="false">SELL<small>SHORT BIAS</small></button>
+        </div>
+        <div class="levels">
+          <div class="level entry"><div class="k">Entry</div><div class="v" id="lvEntry">—</div></div>
+          <div class="level sl"><div class="k">Stop-loss</div><div class="v" id="lvSl">—</div></div>
+          <div class="level tp"><div class="k">Target</div><div class="v" id="lvTp">—</div></div>
+        </div>
+        <p class="dash-note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 11v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="8" r="1.3" fill="currentColor"/></svg>
+          <span id="sigNote">Tap a signal to see how Gold Alert lays out its levels — the level numbers are examples, not a live signal. Educational only, not financial advice.</span>
+        </p>
       </div>
     </div>
 
@@ -1061,7 +989,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 40px;background:var(--bg2
 
 <button class="auto-flow" id="autoFlowBtn" type="button" aria-pressed="false"
   aria-label="Auto Flow is off. Turn on the automatic smooth tour"
-  title="Auto Flow: the page tours itself — hero switches Gold/Textile, demos advance, sections scroll by. Touch or scroll to pause.">
+  title="Auto Flow: the page tours itself — product demos advance, sections scroll by. Touch or scroll to pause.">
   <span class="af-dot" aria-hidden="true"></span>
   <span>Auto Flow</span>
   <span class="af-state" id="autoFlowState">Off</span>
@@ -1131,45 +1059,6 @@ var goldLoading = false, goldOnline = false;
 var tvState = { hero:false, dash:false };
 var tvFallback = { hero:false, dash:false };
 function setGoldBadge(){
-  var stage = $("#heroStage"), badge = $("#stageBadge");
-  if (badge && stage && stage.dataset.mode !== "textile")
-    badge.textContent = tvState.hero ? "LIVE"
-      : !tvFallback.hero ? "LOADING"
-      : goldOnline ? "LIVE" : "SNAPSHOT";
-  var dash = $("#dashLiveBadge");
-  if (dash) dash.textContent = tvState.dash ? "LIVE"
-    : !tvFallback.dash ? "LOADING"
-    : goldOnline ? "LIVE" : "SNAPSHOT";
-  var pill = $("#dashPill");
-  if (pill) pill.textContent = tvState.dash ? "TradingView · 1h candles"
-    : !tvFallback.dash ? "Loading TradingView · 1h candles"
-    : goldOnline ? "Live chart · 1h candles" : "Snapshot · 1h candles";
-  var caption = $("#stageCaption");
-  if (caption && stage && stage.dataset.mode !== "textile")
-    caption.innerHTML = tvState.hero
-      ? "<b>Live XAU/USD on TradingView.</b> Hourly OANDA candles with RSI — change the symbol or timeframe right on the chart."
-      : !tvFallback.hero
-      ? "<b>Loading TradingView live chart…</b> XAU/USD hourly OANDA candles with RSI, straight from TradingView."
-      : goldOnline
-      ? "<b>Live XAU/USD.</b> Spot price updating every 20 seconds, hourly candles behind it."
-      : "<b>XAU/USD snapshot · " + GOLD_SNAPSHOT_LABEL + ".</b> TradingView did not load here, so this snapshot of real hourly candles is shown instead.";
-  var note = $("#heroSnapNote");
-  if (note) note.textContent = tvState.hero
-    ? "Live XAU/USD chart by TradingView · OANDA feed · hourly candles with RSI."
-    : !tvFallback.hero
-    ? "Loading the live XAU/USD chart from TradingView…"
-    : goldOnline
-    ? "Live spot via gold-api.com · hourly PAX Gold candles via Binance."
-    : "Snapshot " + GOLD_SNAPSHOT_LABEL + " · spot via gold-api.com, hourly PAX Gold candles via Binance. TradingView did not load in this view.";
-  var credit = $("#tvCreditText");
-  if (credit) credit.textContent = tvState.dash
-    ? "Live XAU/USD chart by TradingView · OANDA feed · hourly candles with RSI"
-    : !tvFallback.dash
-    ? "Loading the live XAU/USD chart from TradingView…"
-    : goldOnline
-    ? "Spot XAU/USD via gold-api.com · hourly PAX Gold candles via Binance" +
-      (goldUpdated ? " · updated " + goldUpdated.toLocaleTimeString("en-GB") : "")
-    : "Snapshot " + GOLD_SNAPSHOT_LABEL + " · spot via gold-api.com, hourly PAX Gold candles via Binance · TradingView did not load in this view";
   /* keep the hidden snapshot out of the accessibility tree until shown */
   [["#heroGold", "#heroPrice", "hero"], ["#dashGold", "#dashPrice", "dash"]]
   .forEach(function(pair){
@@ -1410,159 +1299,6 @@ loadGold();
 setInterval(refreshSpot, 20000);
 setInterval(function(){ if (!document.hidden) loadGold(); }, 120000);
 
-/* ---------- hero stage: live chart (Gold) <-> thread (Textile) ---------- */
-var hero = $("#heroCanvas"), hctx = hero.getContext("2d");
-var mode = "gold";
-var pointer = {x:.5, y:.5, active:false};
-var heroVisible = true, dpr = Math.min(window.devicePixelRatio || 1, 2);
-function sizeCanvas(cv){
-  var r = cv.getBoundingClientRect();
-  cv.width = Math.max(1, Math.round(r.width * dpr));
-  cv.height = Math.max(1, Math.round(r.height * dpr));
-  return r;
-}
-var heroRect = sizeCanvas(hero);
-var resizeTimer;
-window.addEventListener("resize", function(){
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(function(){
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    heroRect = sizeCanvas(hero);
-    if (reduced) drawHero(4000);
-  }, 120);
-});
-function lerp(a,b,t){ return a + (b - a) * t; }
-var THREAD = "rgb(47,211,166)";
-
-function drawHero(time){
-  var W = hero.width, H = hero.height;
-  if (!W) return;
-  hctx.clearRect(0,0,W,H);
-  var padX = 26*dpr, padY = 30*dpr;
-  var iw = W - padX*2, ih = H - padY*2;
-  /* grid */
-  hctx.strokeStyle = "rgba(255,255,255,.08)"; hctx.lineWidth = 1;
-  for (var g = 0; g <= 4; g++){
-    var gy = padY + ih * g / 4;
-    hctx.beginPath(); hctx.moveTo(padX, gy); hctx.lineTo(W-padX, gy); hctx.stroke();
-  }
-  /* warp threads */
-  hctx.strokeStyle = "rgba(47,211,166,.22)";
-  for (var wx = 0; wx <= 16; wx++){
-    var x = padX + iw * wx / 16;
-    hctx.beginPath();
-    for (var wy = 0; wy <= 24; wy++){
-      var yy = padY + ih * wy / 24;
-      var sway = Math.sin(time*.0006 + wx*.7 + wy*.35) * 3*dpr;
-      if (wy === 0) hctx.moveTo(x + sway, yy); else hctx.lineTo(x + sway, yy);
-    }
-    hctx.stroke();
-  }
-  /* woven thread line */
-  var N = 140, pts = [];
-  for (var n = 0; n <= N; n++){
-    var t = n / N;
-    var val = .5 + Math.sin(t * Math.PI * 7 + time*.0011) * .21
-              + Math.sin(t * Math.PI * 2 - time*.0005) * .07;
-    if (pointer.active){
-      var dx = t - pointer.x;
-      val += Math.exp(-dx*dx*22) * (pointer.y - .5) * .5;
-    }
-    pts.push([padX + iw*t, padY + ih*(1 - val)]);
-  }
-  var grad = hctx.createLinearGradient(0, padY, 0, H - padY);
-  grad.addColorStop(0, "rgba(47,211,166,.22)");
-  grad.addColorStop(1, "rgba(47,211,166,0)");
-  hctx.beginPath();
-  pts.forEach(function(p,i){ i ? hctx.lineTo(p[0],p[1]) : hctx.moveTo(p[0],p[1]); });
-  hctx.lineTo(W-padX, H-padY); hctx.lineTo(padX, H-padY); hctx.closePath();
-  hctx.fillStyle = grad; hctx.fill();
-  hctx.beginPath();
-  pts.forEach(function(p,i){ i ? hctx.lineTo(p[0],p[1]) : hctx.moveTo(p[0],p[1]); });
-  hctx.strokeStyle = THREAD; hctx.lineWidth = 2.6*dpr; hctx.lineJoin = "round"; hctx.lineCap = "round";
-  hctx.shadowColor = THREAD; hctx.shadowBlur = 7*dpr;
-  hctx.stroke(); hctx.shadowBlur = 0;
-  /* travelling pulse dot */
-  var pt = (time * .00007) % 1;
-  var pi = Math.max(0, Math.min(N, Math.floor(pt * N)));
-  var pp = pts[pi];
-  hctx.beginPath(); hctx.arc(pp[0], pp[1], 5*dpr, 0, Math.PI*2);
-  hctx.fillStyle = "#131722"; hctx.fill();
-  hctx.beginPath(); hctx.arc(pp[0], pp[1], 9*dpr, 0, Math.PI*2);
-  hctx.strokeStyle = THREAD; hctx.lineWidth = 2*dpr; hctx.stroke();
-  /* end label chip */
-  var last = pts[N], label = "ORD-1042";
-  hctx.font = "600 " + (11*dpr) + "px 'IBM Plex Mono', monospace";
-  var tw = hctx.measureText(label).width + 18*dpr;
-  var cx = Math.min(W - padX - tw, last[0] - tw/2), cy = Math.max(8*dpr, last[1] - 38*dpr);
-  hctx.fillStyle = "rgba(19,23,34,.94)";
-  hctx.strokeStyle = THREAD; hctx.lineWidth = 1.2*dpr;
-  hctx.beginPath();
-  if (hctx.roundRect) hctx.roundRect(cx, cy, tw, 24*dpr, 8*dpr); else hctx.rect(cx, cy, tw, 24*dpr);
-  hctx.fill(); hctx.stroke();
-  hctx.fillStyle = "#2fd3a6"; hctx.textBaseline = "middle";
-  hctx.fillText(label, cx + 9*dpr, cy + 12.5*dpr);
-}
-var heroStart = performance.now();
-var heroRunning = false, heroRaf = null;
-function heroLoop(now){
-  heroRaf = null;
-  if (!heroVisible || document.hidden || mode !== "textile"){ heroRunning = false; return; }
-  drawHero(Math.max(0, now - heroStart));
-  heroRaf = requestAnimationFrame(heroLoop);
-}
-function startHero(){
-  if (reduced || heroRunning || !heroVisible || document.hidden || mode !== "textile") return;
-  heroRunning = true;
-  heroRaf = requestAnimationFrame(heroLoop);
-}
-function stopHero(){
-  heroRunning = false;
-  if (heroRaf !== null) cancelAnimationFrame(heroRaf);
-  heroRaf = null;
-}
-drawHero(4000);
-if ("IntersectionObserver" in window){
-  new IntersectionObserver(function(e){
-    heroVisible = e[0].isIntersecting;
-    if (heroVisible) startHero(); else stopHero();
-  }).observe(hero);
-}
-document.addEventListener("visibilitychange", function(){
-  if (document.hidden) stopHero(); else startHero();
-});
-hero.addEventListener("pointermove", function(e){
-  var r = hero.getBoundingClientRect();
-  pointer.x = (e.clientX - r.left) / r.width;
-  pointer.y = (e.clientY - r.top) / r.height;
-  pointer.active = true;
-});
-hero.addEventListener("pointerleave", function(){ pointer.active = false; });
-
-/* mode switch: Gold = live gold chart, Textile = thread canvas */
-var captions = {
-  gold: { title:"Gold Alert · XAU/USD", badge:"LOADING",
-          html:"<b>Loading TradingView live chart…</b> XAU/USD hourly OANDA candles with RSI, straight from TradingView." },
-  textile: { title:"TextileFlow AI · Order flow", badge:"PREVIEW",
-          html:"<b>One thread, followed through.</b> Every order woven from booking to invoice." }
-};
-$$(".mode-switch button").forEach(function(btn){
-  btn.addEventListener("click", function(){
-    mode = btn.dataset.mode;
-    $$(".mode-switch button").forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-    $("#heroStage").dataset.mode = mode;
-    $("#stageTitle").textContent = captions[mode].title;
-    $("#stageBadge").textContent = captions[mode].badge; /* setGoldBadge() below refines gold */
-    $("#stageCaption").innerHTML = captions[mode].html;
-    if (mode === "gold") setGoldBadge();
-    hero.setAttribute("aria-hidden", mode === "textile" ? "false" : "true");
-    document.documentElement.style.setProperty("--accent", mode === "textile" ? "var(--thread)" : "var(--gold)");
-    document.documentElement.style.setProperty("--accent-ink", mode === "textile" ? "var(--thread-ink)" : "var(--gold-ink)");
-    if (mode === "textile"){ heroRect = sizeCanvas(hero); drawHero(4000); startHero(); }
-    else { stopHero(); drawGoldAll(); }
-  });
-});
-
 /* ---------- product tabs ---------- */
 function wireTabs(tabSel, onSelect){
   var tabs = $$(tabSel);
@@ -1770,8 +1506,8 @@ if (reduced || !("IntersectionObserver" in window)){
 
 /* ---------- Auto Flow: the page tours itself ---------- */
 /* OFF by default (always, and in particular for reduced-motion
-   visitors): the floating toggle turns it on. While on, the hero switches
-   Gold <-> Textile, showcase demos advance on their own, and the page
+   visitors): the floating toggle turns it on. While on, the showcase
+   demos advance on their own, and the page
    glides section to section, looping back to the top. Any scroll /
    touch / key / pointer interaction pauses it instantly; it resumes
    after 12s idle, or the toggle turns it fully off. State is in-page. */
@@ -1779,7 +1515,7 @@ var afBtn = $("#autoFlowBtn"), afStateEl = $("#autoFlowState");
 var afEnabled = false, afPaused = false;
 var afTimer = null, afResumeTimer = null, afRaf = null;
 var afScrollAnim = false, afLastY = window.scrollY, afGraceUntil = Date.now() + 1500;
-var afLastFlip = Date.now(), afLastSig = Date.now(), afLastAdv = Date.now();
+var afLastSig = Date.now(), afLastAdv = Date.now();
 var AF_IDLE_MS = 12000;
 
 function afRender(){
@@ -1792,12 +1528,6 @@ function afRender(){
     : (afPaused
       ? "Auto Flow is on but paused. Turn Auto Flow off"
       : "Auto Flow is on. Turn off the automatic smooth tour"));
-}
-function afGoToMode(m){
-  if (mode !== m){
-    var b = $('.mode-switch button[data-mode="' + m + '"]');
-    if (b) b.click();
-  }
 }
 function afSchedule(ms, fn){
   clearTimeout(afTimer);
@@ -1816,11 +1546,11 @@ function afStopY(stop){
   return Math.max(0, Math.min(max, y));
 }
 var afStops = [
-  { sel:null,        dwell:6500, act:function(){ afGoToMode("gold"); afLastFlip = Date.now(); } },
-  { sel:"#products", dwell:5600, act:function(){ afGoToMode("gold"); selectProduct($('[data-tab="gold"]')); afLastSig = Date.now() - 1400; } },
-  { sel:"#products", dwell:5600, act:function(){ afGoToMode("textile"); selectProduct($('[data-tab="textile"]')); afLastAdv = Date.now() - 1700; } },
-  { sel:"#pricing",  dwell:4800, act:function(){ afGoToMode("gold"); selectPricing($('[data-ptab="gold"]')); } },
-  { sel:"#pricing",  dwell:4800, act:function(){ afGoToMode("textile"); selectPricing($('[data-ptab="textile"]')); } },
+  { sel:null,        dwell:6500 },
+  { sel:"#products", dwell:5600, act:function(){ selectProduct($('[data-tab="gold"]')); afLastSig = Date.now() - 1400; } },
+  { sel:"#products", dwell:5600, act:function(){ selectProduct($('[data-tab="textile"]')); afLastAdv = Date.now() - 1700; } },
+  { sel:"#pricing",  dwell:4800, act:function(){ selectPricing($('[data-ptab="gold"]')); } },
+  { sel:"#pricing",  dwell:4800, act:function(){ selectPricing($('[data-ptab="textile"]')); } },
   { sel:"#about",    dwell:4200 },
   { sel:"#faq",      dwell:4200 },
   { sel:"#contact",  dwell:5000 }
@@ -1889,7 +1619,7 @@ function afScheduleResume(){
     if (!afEnabled || !afPaused) return;
     if (document.hidden){ afScheduleResume(); return; }
     afPaused = false;
-    afLastFlip = afLastSig = afLastAdv = Date.now();
+    afLastSig = afLastAdv = Date.now();
     afRender();
     afRunStop(afNearestStop());
   }, AF_IDLE_MS);
@@ -1928,14 +1658,14 @@ afBtn.addEventListener("click", function(){
     showToast("Auto Flow off — you have the wheel");
   } else {
     afEnabled = true; afPaused = false;
-    afLastFlip = afLastSig = afLastAdv = Date.now();
+    afLastSig = afLastAdv = Date.now();
     afRender();
     showToast("Auto Flow on — sit back, or touch to pause");
     afSchedule(500, function(){ afRunStop(afNearestStop()); });
   }
 });
 
-/* demo heartbeat: hero Gold/Textile switch + signal cycle + textile advance */
+/* demo heartbeat: signal cycle + textile advance */
 function afInView(el){
   if (!el) return false;
   var r = el.getBoundingClientRect();
@@ -1944,12 +1674,8 @@ function afInView(el){
 setInterval(function(){
   var now = Date.now();
   if (!afEnabled || afPaused || document.hidden){
-    afLastFlip = afLastSig = afLastAdv = now;
+    afLastSig = afLastAdv = now;
     return;
-  }
-  if (window.scrollY < window.innerHeight * 0.85 && now - afLastFlip > 4200){
-    afLastFlip = now;
-    afGoToMode(mode === "gold" ? "textile" : "gold");
   }
   var products = $("#products");
   if (afInView(products)){
